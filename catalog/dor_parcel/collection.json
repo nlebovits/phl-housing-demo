@@ -61,8 +61,8 @@
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "geoparquet:geometry_type": "MultiPolygon",
-  "geoparquet:feature_count": 608176,
-  "table:row_count": 608176,
+  "geoparquet:feature_count": 608185,
+  "table:row_count": 608185,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -234,7 +234,7 @@
       "type": "binary"
     }
   ],
-  "updated": "2026-11-20T15:55:12Z",
+  "updated": "2026-12-04T15:40:12Z",
   "pmtiles:min_zoom": 0,
   "pmtiles:max_zoom": 13,
   "pmtiles:tile_type": "mvt",
@@ -262,7 +262,7 @@
       "interval": [
         [
           "2026-08-26T12:27:17Z",
-          "2026-11-20T12:39:40Z"
+          "2026-12-04T12:32:12Z"
         ]
       ]
     }
@@ -299,22 +299,22 @@
       "roles": [
         "data"
       ],
-      "version": "2026-11-20",
-      "created": "2026-11-20T15:55:12Z",
-      "phl:source_updated": "2026-11-20T12:39:40Z",
-      "table:row_count": 608176,
-      "phl:content_hash": "5606082044594536348087713:608176",
+      "version": "2026-12-04",
+      "created": "2026-12-04T15:40:12Z",
+      "phl:source_updated": "2026-12-04T12:32:12Z",
+      "table:row_count": 608185,
+      "phl:content_hash": "5605933319972985459099067:608185",
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 37,
-      "file:size": 69353025,
-      "file:checksum": "1220db9bd17d5eef209f63cfd6ef8656a16a1b3863327a6f15ac4071747b6caf67f8"
+      "file:size": 69345854,
+      "file:checksum": "1220b0e8d1ea7de94e2d94ded814422b374a1ccf86e1a79fcd83a81ac1121821853e"
     },
     "dor_parcel-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/dor_parcel/dor_parcel.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "dor_parcel (vector tiles)",
-      "file:size": 152799011,
-      "file:checksum": "1220ea7744afceafec05d0898fba5d58abdae6b39e1543a5ee63d41d0f6a99b8e8e8",
+      "file:size": 152807369,
+      "file:checksum": "12204118e7e8e3ac71fca793c8c95637d33f3db3a558383356ac7ff35147e5ff6bc3",
       "roles": [
         "visual"
       ]
@@ -423,10 +423,27 @@
       "phl:null_geometries": 37,
       "file:size": 69355278,
       "file:checksum": "12204f82780262376dc081220a627c321dbc1cebefef1273f7fca41b05e0a3ff5f46"
+    },
+    "version-2026-11-20": {
+      "href": "https://data.source.coop/nlebovits/phl-housing-demo/dor_parcel/versions/2026-11-20.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "dor_parcel as extracted on 2026-11-20",
+      "roles": [
+        "archive"
+      ],
+      "version": "2026-11-20",
+      "created": "2026-11-20T15:55:12Z",
+      "phl:source_updated": "2026-11-20T12:39:40Z",
+      "table:row_count": 608176,
+      "phl:content_hash": "5606082044594536348087713:608176",
+      "phl:repaired_geometries": 0,
+      "phl:null_geometries": 37,
+      "file:size": 69353025,
+      "file:checksum": "1220db9bd17d5eef209f63cfd6ef8656a16a1b3863327a6f15ac4071747b6caf67f8"
     }
   },
-  "version": "2026-11-20",
-  "phl:source_updated": "2026-11-20T12:39:40Z",
+  "version": "2026-12-04",
+  "phl:source_updated": "2026-12-04T12:32:12Z",
   "phl:update_frequency": "weekly",
   "phl:update_frequency_source": "https://opendataphilly.org/datasets/department-of-records-property-parcels/"
 }
