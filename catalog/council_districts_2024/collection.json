@@ -104,7 +104,7 @@
       "type": "binary"
     }
   ],
-  "updated": "2026-08-26T12:27:17Z",
+  "updated": "2026-12-12T22:55:39Z",
   "pmtiles:min_zoom": 0,
   "pmtiles:max_zoom": 11,
   "pmtiles:tile_type": "mvt",
@@ -132,7 +132,7 @@
       "interval": [
         [
           "2026-08-26T12:27:17Z",
-          "2026-08-26T12:27:17Z"
+          "2026-12-12T01:57:15Z"
         ]
       ]
     }
@@ -166,16 +166,18 @@
     "council_districts_2024": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/council_districts_2024.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 115853,
-      "file:checksum": "12200ce93afcff960e6a2f9e9486e9759f970325392969e6fb75f269a0953c0363b5",
       "roles": [
         "data"
       ],
-      "version": "2026-08-26",
-      "created": "2026-08-26T12:27:17Z",
-      "phl:source_updated": null,
+      "version": "2026-12-12",
+      "created": "2026-12-12T22:55:39Z",
+      "phl:source_updated": "2026-12-12T01:57:15Z",
       "table:row_count": 10,
-      "phl:content_hash": "115106611492830853626:10"
+      "phl:content_hash": "109609905579542380312:10",
+      "phl:repaired_geometries": 0,
+      "phl:null_geometries": 0,
+      "file:size": 115853,
+      "file:checksum": "1220e77a55053d5be8c2301eaa5db42109f3071f307eadca549800df5ed126b79d15"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -192,8 +194,8 @@
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/council_districts_2024.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "council_districts_2024 (vector tiles)",
-      "file:size": 31719,
-      "file:checksum": "1220c39c560919029a29b5bc4eb433a6a43371368711236217fe413a32701a88addc",
+      "file:size": 31703,
+      "file:checksum": "1220fb35b0f33111d0ab7dd72a6fee1c800a47fbbbac23ca9d4c9f5e0e40626e2099",
       "roles": [
         "visual"
       ]
@@ -215,10 +217,25 @@
       "roles": [
         "documentation"
       ]
+    },
+    "version-2026-08-26": {
+      "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/versions/2026-08-26.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "council_districts_2024 as extracted on 2026-08-26",
+      "roles": [
+        "archive"
+      ],
+      "version": "2026-08-26",
+      "created": "2026-08-26T12:27:17Z",
+      "phl:source_updated": null,
+      "table:row_count": 10,
+      "phl:content_hash": "115106611492830853626:10",
+      "file:size": 115853,
+      "file:checksum": "12200ce93afcff960e6a2f9e9486e9759f970325392969e6fb75f269a0953c0363b5"
     }
   },
-  "version": "2026-08-26",
-  "phl:source_updated": null,
+  "version": "2026-12-12",
+  "phl:source_updated": "2026-12-12T01:57:15Z",
   "phl:update_frequency": "as needed",
   "phl:update_frequency_source": "https://opendataphilly.org/datasets/city-council-districts/"
 }
