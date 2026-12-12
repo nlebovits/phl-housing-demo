@@ -130,7 +130,7 @@
       "type": "binary"
     }
   ],
-  "updated": "2026-12-04T15:40:12Z",
+  "updated": "2026-12-12T00:08:51Z",
   "pmtiles:min_zoom": 0,
   "pmtiles:max_zoom": 13,
   "pmtiles:tile_type": "mvt",
@@ -158,7 +158,7 @@
       "interval": [
         [
           "2026-08-26T12:27:17Z",
-          "2026-12-04T12:24:24Z"
+          "2026-12-11T12:24:22Z"
         ]
       ]
     }
@@ -195,22 +195,22 @@
       "roles": [
         "data"
       ],
-      "version": "2026-12-04",
-      "created": "2026-12-04T15:40:12Z",
-      "phl:source_updated": "2026-12-04T12:24:24Z",
+      "version": "2026-12-12",
+      "created": "2026-12-12T00:08:51Z",
+      "phl:source_updated": "2026-12-11T12:24:22Z",
       "table:row_count": 29210,
-      "phl:content_hash": "270628672846292115061077:29210",
+      "phl:content_hash": "270643392369231679637984:29210",
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
-      "file:size": 16313685,
-      "file:checksum": "1220a91856ac7e9690fb8bcb120e11f930db08ee2e6614835d296659e47572622434"
+      "file:size": 16313737,
+      "file:checksum": "1220828517ea460010d89e1f51b9faac0bdefab4822b292ac9980d29bf15f6f92f15"
     },
     "zoning_basedistricts-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/zoning_basedistricts.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "zoning_basedistricts (vector tiles)",
-      "file:size": 8205949,
-      "file:checksum": "1220b37313286b31103322d3afb071c581df037f8e38790aea630d7bb3004531d8f8",
+      "file:size": 8206782,
+      "file:checksum": "1220951ccf9e349b01f4dc98d7002c87e2d84b7a67ea0ff9c6b984c9741b94466a5d",
       "roles": [
         "visual"
       ]
@@ -336,10 +336,27 @@
       "phl:null_geometries": 0,
       "file:size": 16311045,
       "file:checksum": "122012b355d961b40bbe1a624e72be04267cd79b27985f2980dae03e5783f7b9eee8"
+    },
+    "version-2026-12-04": {
+      "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-12-04.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "zoning_basedistricts as extracted on 2026-12-04",
+      "roles": [
+        "archive"
+      ],
+      "version": "2026-12-04",
+      "created": "2026-12-04T15:40:12Z",
+      "phl:source_updated": "2026-12-04T12:24:24Z",
+      "table:row_count": 29210,
+      "phl:content_hash": "270628672846292115061077:29210",
+      "phl:repaired_geometries": 0,
+      "phl:null_geometries": 0,
+      "file:size": 16313685,
+      "file:checksum": "1220a91856ac7e9690fb8bcb120e11f930db08ee2e6614835d296659e47572622434"
     }
   },
-  "version": "2026-12-04",
-  "phl:source_updated": "2026-12-04T12:24:24Z",
+  "version": "2026-12-12",
+  "phl:source_updated": "2026-12-11T12:24:22Z",
   "phl:update_frequency": "unstated",
   "phl:update_frequency_source": "https://opendataphilly.org/datasets/zoning-base-districts/"
 }

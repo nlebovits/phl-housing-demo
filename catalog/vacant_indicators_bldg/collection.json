@@ -61,8 +61,8 @@
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "geoparquet:geometry_type": "MultiPolygon",
-  "geoparquet:feature_count": 9474,
-  "table:row_count": 9474,
+  "geoparquet:feature_count": 9460,
+  "table:row_count": 9460,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -130,7 +130,7 @@
       "type": "binary"
     }
   ],
-  "updated": "2026-12-04T15:40:12Z",
+  "updated": "2026-12-12T00:08:51Z",
   "pmtiles:min_zoom": 0,
   "pmtiles:max_zoom": 13,
   "pmtiles:tile_type": "mvt",
@@ -158,7 +158,7 @@
       "interval": [
         [
           "2026-08-26T12:27:17Z",
-          "2026-11-29T16:22:45Z"
+          "2026-12-06T16:22:55Z"
         ]
       ]
     }
@@ -195,22 +195,22 @@
       "roles": [
         "data"
       ],
-      "version": "2026-12-04",
-      "created": "2026-12-04T15:40:12Z",
-      "phl:source_updated": "2026-11-29T16:22:45Z",
-      "table:row_count": 9474,
-      "phl:content_hash": "87290224201091048035881:9474",
+      "version": "2026-12-12",
+      "created": "2026-12-12T00:08:51Z",
+      "phl:source_updated": "2026-12-06T16:22:55Z",
+      "table:row_count": 9460,
+      "phl:content_hash": "87529128404173903675975:9460",
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
-      "file:size": 1436574,
-      "file:checksum": "12207ccc27fb82382aca705622799469cc2d29a4f64b6f0566add466073f5e55b11b"
+      "file:size": 1433075,
+      "file:checksum": "1220fc49dab035da642c5fab8767cf769f2341b8fc2ea5772557aa4b789b8c9c8d21"
     },
     "vacant_indicators_bldg-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/vacant_indicators_bldg/vacant_indicators_bldg.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "vacant_indicators_bldg (vector tiles)",
-      "file:size": 2849713,
-      "file:checksum": "1220306e13c2ebeb0f16a6750d9072da7394fa2b86c1e1fb7c000888c194278697cb",
+      "file:size": 2842964,
+      "file:checksum": "122065d3a0603402f900ff609ce351696fe24e707c8fc35e8dd03c91bb9d700d7a13",
       "roles": [
         "visual"
       ]
@@ -336,10 +336,27 @@
       "phl:null_geometries": 0,
       "file:size": 1448617,
       "file:checksum": "1220218498984d90f4c55dc8a4277f823cce6a88a8ca5ea79d198823708c99169c5f"
+    },
+    "version-2026-12-04": {
+      "href": "https://data.source.coop/nlebovits/phl-housing-demo/vacant_indicators_bldg/versions/2026-12-04.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "vacant_indicators_bldg as extracted on 2026-12-04",
+      "roles": [
+        "archive"
+      ],
+      "version": "2026-12-04",
+      "created": "2026-12-04T15:40:12Z",
+      "phl:source_updated": "2026-11-29T16:22:45Z",
+      "table:row_count": 9474,
+      "phl:content_hash": "87290224201091048035881:9474",
+      "phl:repaired_geometries": 0,
+      "phl:null_geometries": 0,
+      "file:size": 1436574,
+      "file:checksum": "12207ccc27fb82382aca705622799469cc2d29a4f64b6f0566add466073f5e55b11b"
     }
   },
-  "version": "2026-12-04",
-  "phl:source_updated": "2026-11-29T16:22:45Z",
+  "version": "2026-12-12",
+  "phl:source_updated": "2026-12-06T16:22:55Z",
   "phl:update_frequency": "unstated",
   "phl:update_frequency_source": "https://opendataphilly.org/datasets/vacant-property-indicators/"
 }
