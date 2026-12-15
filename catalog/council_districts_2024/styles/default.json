@@ -57,5 +57,8 @@
         "line-width": 1.6
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Each of the ten council districts in its own colour."
+  }
 }

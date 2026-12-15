@@ -62,18 +62,21 @@ in `ST_GeomFromWKB`, which fails with a binder error because the column is
 already a `GEOMETRY`:
 
 ```sql
+INSTALL spatial; LOAD spatial;
+INSTALL httpfs; LOAD httpfs;
 SET VARIABLE base = 'https://data.source.coop/nlebovits/phl-housing-demo';
 
 -- correct: areas over 1,000 square feet
 SELECT count(*) FROM read_parquet(getvariable('base') || '/land_use/land_use.parquet')
-WHERE ST_Area(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:2272')) > 1000;
+WHERE ST_Area(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:2272', always_xy := true)) > 1000;
 ```
 
 Coordinates are degrees, so `ST_Area(geometry)` returns square degrees. A
 threshold in square metres or square feet on that value silently matches
 nothing. Reproject to
 EPSG:2272 (Pennsylvania South, US survey feet) before you measure. Name the
-source as `'OGC:CRS84'` so DuckDB reads the axes as longitude, latitude.
+source as `'OGC:CRS84'` and pass `always_xy := true`, so DuckDB reads the
+axes as longitude, latitude; DuckDB 2.0 refuses the call without it.
 
 The `Shape__Area` and `Shape__Length` columns are a different case. The
 publisher computed them in its own Web Mercator CRS, so they are metres that
@@ -185,12 +188,15 @@ ANTI JOIN read_parquet(getvariable('base') || '/dor_parcel/versions/2026-08-26.p
 Four quirks account for most wrong answers against this catalog.
 
 **Land use descriptions are mostly unusable.** Most rows store a bare digit in
-`c_dig1desc` rather than a label. Read the numeric code
-columns and map them yourself; see `land_use/AGENTS.md`.
+`c_dig1desc` rather than a label. Read the numeric code columns and map them
+with the publisher's code list; see `land_use/AGENTS.md`.
 
-**Vacancy ranks are repeating decimals.** The stored values are `0.5`,
-`0.6666666700000001`, `0.8333333300000001`, and `1.0`. Comparing with `= 0.67`
-silently matches nothing. Use ranges.
+**Vacancy ranks are repeating decimals.** A rank is a score out of six, so it
+takes the values 3/6 to 6/6. The two files store them differently:
+`vacant_indicators_bldg` holds `0.6666666700000001` and `0.8333333300000001`,
+and `vacant_indicators_land` holds `0.6666666666666667` and
+`0.8333333333333334`. Comparing with `= 0.67` silently matches nothing in
+either. Use ranges.
 
 **Affordable housing types are semicolon-joined.** `project_type` holds values
 like `Rental;Special Needs;Mixed Use`. Grouping on the raw column treats each

@@ -29,5 +29,8 @@
         "fill-opacity": 0.9
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Only parcels where all six indicators agree (land_rank 1.0) in dark red; every other parcel in grey."
+  }
 }

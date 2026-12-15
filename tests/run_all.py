@@ -18,6 +18,7 @@ TESTS = [
     "test_upload_data.py",
     "test_stac_valid.py",
     "test_conformance.py",
+    "test_metadata_current.py",  # catalog/ matches tools/metadata.json
     "test_refresh.py",     # due logic, style gate, versions
     "test_no_data_numbers.py",  # no counts or percentages in the docs
     "test_no_stale_dates.py",  # no extraction dates in the docs

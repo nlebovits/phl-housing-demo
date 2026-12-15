@@ -33,5 +33,8 @@
         "fill-opacity": 0.9
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Residential parcels by low, medium, and high density (c_dig2 11, 12, 13); every other parcel in grey."
+  }
 }

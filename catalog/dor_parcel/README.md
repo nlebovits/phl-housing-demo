@@ -19,55 +19,57 @@ Source: [Department of Records Property Parcels](https://opendataphilly.org/data
 
 | Column | Type | Description |
 |--------|------|-------------|
-| recsub | string |  |
-| basereg | string |  |
-| mapreg | string |  |
-| parcel | string |  |
-| recmap | string |  |
-| stcod | int32 |  |
-| house | int32 |  |
-| suf | string |  |
-| unit | string |  |
-| stex | int16 |  |
-| stdir | string |  |
-| stnam | string |  |
-| stdessuf | string |  |
-| elev_flag | int16 |  |
-| topelev | double |  |
-| botelev | double |  |
-| condoflag | int16 |  |
-| matchflag | int16 |  |
-| inactdate | timestamp[ms] |  |
-| orig_date | timestamp[ms] |  |
-| status | int32 |  |
-| geoid | string |  |
-| stdes | string |  |
-| addr_source | string |  |
-| addr_std | string |  |
-| comments | string |  |
-| pin | int32 |  |
-| frac | string |  |
-| unit_type | string |  |
-| stex_frac | string |  |
-| stex_suf | string |  |
-| separated_rights | string |  |
-| muniment_type | string |  |
-| muniment_id | string |  |
-| dor_review | string |  |
-| opa_review | string |  |
-| pwd_review | string |  |
-| objectid | int64 |  |
-| Shape__Area | double |  |
-| Shape__Length | double |  |
-| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> |  |
-| geometry | binary |  |
+| recsub | string | Registry Sub Map (ArcGIS alias "Sub Map"), one component of basereg. |
+| basereg | string | Base Registry Number, the Department of Records' parcel identifier, such as 037S100005. |
+| mapreg | string | Map Registry Number. |
+| parcel | string | Parcel Number within the registry map, one component of basereg. |
+| recmap | string | Registry Map number, one component of basereg. |
+| stcod | int32 | Street Code, the city's numeric code for the street name. |
+| house | int32 | House number. |
+| suf | string | House number suffix (ArcGIS alias "Suffix"). |
+| unit | string | Unit number. No further definition is published. |
+| stex | int16 | Street Extension: the upper house number of a range, the 29 of 27-29. |
+| stdir | string | Street Direction, such as N or S. |
+| stnam | string | Street Name. |
+| stdessuf | string | Street Designation Suffix. |
+| elev_flag | int16 | Elevation flag (ArcGIS alias "Elev"); 1 marks a stacked parcel that occupies a vertical range bounded by topelev and botelev. |
+| topelev | double | Top elevation of a stacked parcel. No unit is published. |
+| botelev | double | Bottom elevation of a stacked parcel. No unit is published. |
+| condoflag | int16 | 1 for a condominium parcel, 0 otherwise; null on some rows. |
+| matchflag | int16 | No published definition; the ArcGIS alias repeats the column name. |
+| inactdate | timestamp[us] | Date the parcel record was inactivated. |
+| orig_date | timestamp[us] | Date the parcel record was created. |
+| status | int32 | Integer status code with values 1, 2, 3, 4, 5, and 9. The publisher has released no meaning for the codes. |
+| geoid | string | Geographic Unique ID (ArcGIS alias). Null on every row of the current extract. |
+| stdes | string | Street Designation, such as ST or AVE. |
+| addr_source | string | Source of the standardized address. |
+| addr_std | string | Standardized single-string address. Join vacancy collections on upper(trim(addr_std)). |
+| comments | string | Free-text comments from the Department of Records. |
+| pin | int32 | Parcel Identification Number, an integer. Does not join to opa_id in the vacancy collections. |
+| frac | string | Fractional house number. No further definition is published. |
+| unit_type | string | Unit type. No further definition is published. |
+| stex_frac | string | Fractional part of the street extension. No further definition is published. |
+| stex_suf | string | Suffix of the street extension. No further definition is published. |
+| separated_rights | string | No published definition; the ArcGIS alias repeats the column name. |
+| muniment_type | string | No published definition; the ArcGIS alias repeats the column name. |
+| muniment_id | string | No published definition; the ArcGIS alias repeats the column name. |
+| dor_review | string | No published definition; the ArcGIS alias repeats the column name. |
+| opa_review | string | No published definition; the ArcGIS alias repeats the column name. |
+| pwd_review | string | No published definition; the ArcGIS alias repeats the column name. |
+| objectid | int64 | ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it. |
+| Shape__Area | double | Area the publisher computed in Web Mercator (EPSG:3857) square metres, which overstates ground area by about 1.7x at Philadelphia's latitude. Reproject geometry to EPSG:2272 for true area. |
+| Shape__Length | double | Perimeter the publisher computed in Web Mercator (EPSG:3857) metres, which overstates ground length by about 1.3x at Philadelphia's latitude. |
+| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Per-row bounding box (xmin, ymin, xmax, ymax) in CRS84, the GeoParquet 1.1 covering column. Filter on it to skip row groups. |
+| geometry | binary | Feature geometry as WKB in CRS84 (OGC:CRS84, longitude then latitude), reprojected from the service's EPSG:3857. |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
 
-gdf = gpd.read_parquet("./dor_parcel.parquet")
+gdf = gpd.read_parquet(
+    "https://data.source.coop/nlebovits/phl-housing-demo/dor_parcel/dor_parcel.parquet"
+)
 print(gdf.head())
 ```
 
@@ -113,4 +115,4 @@ Some rows have no geometry.
 
 ---
 
-*Generated by [Portolan](https://github.com/portolan-sdi/portolan-cli) from STAC metadata and .portolan/metadata.yaml*
+*Maintained in [nlebovits/phl-housing-demo](https://github.com/nlebovits/phl-housing-demo). `tools/apply_metadata.py` generates the schema table from `collection.json`.*

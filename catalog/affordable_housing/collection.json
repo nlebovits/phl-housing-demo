@@ -11,15 +11,10 @@
       "title": "Philadelphia Housing and Land Use"
     },
     {
-      "rel": "license",
-      "href": "https://opendataphilly.org/datasets/city-council-districts/",
-      "title": "License"
-    },
-    {
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Phl Housing Demo"
+      "title": "Philadelphia Housing and Land Use"
     },
     {
       "rel": "agents",
@@ -67,59 +62,73 @@
   "table:columns": [
     {
       "name": "objectid",
-      "type": "int64"
+      "type": "int64",
+      "description": "ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it."
     },
     {
       "name": "fiscal_year_complete",
-      "type": "int32"
+      "type": "int32",
+      "description": "City fiscal year in which the project was completed."
     },
     {
       "name": "project_name",
-      "type": "string"
+      "type": "string",
+      "description": "Name of the housing project."
     },
     {
       "name": "developer_name",
-      "type": "string"
+      "type": "string",
+      "description": "Developer that DHCD funded to build or rehabilitate the project."
     },
     {
       "name": "address",
-      "type": "string"
+      "type": "string",
+      "description": "Street address of the project."
     },
     {
       "name": "project_type",
-      "type": "string"
+      "type": "string",
+      "description": "Rental, Special Needs, Homeownership, or Mixed Use, or several of these joined by semicolons. Also holds the literal strings 'null' and 'NULL'."
     },
     {
       "name": "total_units",
-      "type": "int32"
+      "type": "int32",
+      "description": "Housing units the project delivered."
     },
     {
       "name": "accessible_units",
-      "type": "int32"
+      "type": "int32",
+      "description": "Units within total_units built as accessible for people with mobility impairments."
     },
     {
       "name": "sensory_units",
-      "type": "int32"
+      "type": "int32",
+      "description": "Units within total_units adapted for people with hearing or vision impairments."
     },
     {
       "name": "visitable_units",
-      "type": "int32"
+      "type": "int32",
+      "description": "Units within total_units built to visitability standards."
     },
     {
       "name": "development_type",
-      "type": "string"
+      "type": "string",
+      "description": "New Construction, Rehab (unoccupied or vacant), or Preservation (occupied), sometimes several joined by semicolons."
     },
     {
       "name": "status",
-      "type": "string"
+      "type": "string",
+      "description": "Project status as the publisher records it, such as Complete."
     },
     {
       "name": "bbox",
-      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>"
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax) in CRS84, the GeoParquet 1.1 covering column. Filter on it to skip row groups."
     },
     {
       "name": "geometry",
-      "type": "binary"
+      "type": "binary",
+      "description": "Feature geometry as WKB in CRS84 (OGC:CRS84, longitude then latitude), reprojected from the service's EPSG:3857."
     }
   ],
   "updated": "2026-10-06T20:34:27Z",
@@ -195,56 +204,65 @@
       "table:row_count": 501,
       "phl:content_hash": "4644241105961061216805:501",
       "phl:repaired_geometries": 0,
-      "phl:null_geometries": 22
+      "phl:null_geometries": 22,
+      "title": "Affordable Housing Production (GeoParquet)",
+      "description": "The current version, as GeoParquet in CRS84. Its URL never changes; `version` names the extract it holds."
     },
     "affordable_housing-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/affordable_housing/affordable_housing.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "affordable_housing (vector tiles)",
+      "title": "Affordable Housing Production (PMTiles)",
       "file:size": 46363,
       "file:checksum": "12201406fcac48ca6c2db8e73491e3f76e88ae993eda07f2ba17b24d93b8030a685d",
       "roles": [
         "visual"
-      ]
+      ],
+      "description": "Vector tiles of the current version for map rendering, layer `affordable_housing`."
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Simple Style",
-      "file:size": 1232,
-      "file:checksum": "12202df1726a4c856829c7b820cbec09dcbf6b8ed79e9bce79a7bfbbe7fa088e712c",
+      "title": "Project type",
+      "file:size": 1385,
+      "file:checksum": "1220bcc3594065601fdfa1cc5252b63266b87de675a3c1b343d1d9553e703edbffa4",
       "roles": [
         "style",
         "default"
-      ]
+      ],
+      "description": "Projects coloured by project type, including the semicolon-joined combinations; projects with no type in grey."
     },
     "thumbnail": {
       "href": "./affordable_housing.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 138637,
-      "file:checksum": "12204dab003a97e1cafbd664eb1a5d33f0614e3e8663d2dff0e3bc197eb014cfce03",
+      "file:size": 102776,
+      "file:checksum": "122038eabfbde0456b7fea2892d4cc9bfcb8608dbb59069b9c753c0d76f55adc09d0",
       "roles": [
         "thumbnail"
-      ]
+      ],
+      "title": "Affordable Housing Production thumbnail",
+      "description": "Preview rendered from the default style over a keyless basemap."
     },
     "documentation": {
       "href": "./README.md",
       "type": "text/markdown",
-      "file:size": 3972,
-      "file:checksum": "12204cdf339f40667bc2563374ac5790b46c979c54c5fe9ff8056f1f86cdeeaeff54",
+      "file:size": 4941,
+      "file:checksum": "1220465fa3dc051f3d93d4590abb188a5e9b099c985af7743571c21265b5626a15ef",
       "roles": [
         "documentation"
-      ]
+      ],
+      "title": "Affordable Housing Production README",
+      "description": "Human-readable description, schema, quick start, and known issues."
     },
     "styles/units-delivered": {
       "href": "./styles/units-delivered.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Units delivered",
-      "file:size": 1044,
-      "file:checksum": "122035f68c2ae57bd8137c0b76d528d8e71c8145418dc38f8ecb38dd3ab89de51170",
+      "file:size": 1197,
+      "file:checksum": "1220cc9799de16c1ea493241e745f89a27f92fc8076ac24129d6b0916002901325f0",
       "roles": [
         "style"
-      ]
+      ],
+      "description": "Projects coloured in classes of total units delivered (breaks at 25, 60, and 120) and sized by the same count."
     },
     "version-2026-08-26": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/affordable_housing/versions/2026-08-26.parquet",
@@ -259,7 +277,8 @@
       "table:row_count": 501,
       "phl:content_hash": "4678859374191473874558:501",
       "file:size": 36962,
-      "file:checksum": "1220f5df81ae394902a078da5f2f4618a8bbc9b238576fe5f13e2bd99076bd92a354"
+      "file:checksum": "1220f5df81ae394902a078da5f2f4618a8bbc9b238576fe5f13e2bd99076bd92a354",
+      "description": "The version extracted on 2026-08-26, archived unchanged when a later extract replaced it."
     }
   },
   "version": "2026-10-06",

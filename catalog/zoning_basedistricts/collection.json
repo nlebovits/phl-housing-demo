@@ -11,15 +11,10 @@
       "title": "Philadelphia Housing and Land Use"
     },
     {
-      "rel": "license",
-      "href": "https://opendataphilly.org/datasets/city-council-districts/",
-      "title": "License"
-    },
-    {
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Phl Housing Demo"
+      "title": "Philadelphia Housing and Land Use"
     },
     {
       "rel": "agents",
@@ -67,67 +62,83 @@
   "table:columns": [
     {
       "name": "code",
-      "type": "string"
+      "type": "string",
+      "description": "Zoning code without dashes (ArcGIS alias \"Code No Dash\"), such as RSA5. The styles key on it."
     },
     {
       "name": "citycor",
-      "type": "int16"
+      "type": "int16",
+      "description": "No published definition; the ArcGIS alias repeats the column name."
     },
     {
       "name": "long_code",
-      "type": "string"
+      "type": "string",
+      "description": "Zoning code with dashes (ArcGIS alias \"Code With Dash\"), such as RSA-5. Joins to zoning_descriptions.new_code."
     },
     {
       "name": "zoninggroup",
-      "type": "string"
+      "type": "string",
+      "description": "General Zoning Group (ArcGIS alias): one of four families of base districts."
     },
     {
       "name": "pending",
-      "type": "string"
+      "type": "string",
+      "description": "Whether legislation is pending that would change this district."
     },
     {
       "name": "pendingbill",
-      "type": "string"
+      "type": "string",
+      "description": "Number of the pending bill (ArcGIS alias \"Pending Bill\")."
     },
     {
       "name": "pendingbillurl",
-      "type": "string"
+      "type": "string",
+      "description": "Link to the pending bill's legislative record (ArcGIS alias \"Pending Bill URL\")."
     },
     {
       "name": "sunset_date",
-      "type": "timestamp[us]"
+      "type": "timestamp[us]",
+      "description": "Date on which the district expires, where one is set."
     },
     {
       "name": "sunsetbillnum",
-      "type": "string"
+      "type": "string",
+      "description": "Number of the bill that set the sunset date."
     },
     {
       "name": "sunsetbilllink",
-      "type": "string"
+      "type": "string",
+      "description": "Link to the sunset bill (ArcGIS alias \"Sunset Bill Link\")."
     },
     {
       "name": "objectid",
-      "type": "int64"
+      "type": "int64",
+      "description": "ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it."
     },
     {
       "name": "globalid",
-      "type": "string"
+      "type": "string",
+      "description": "ArcGIS global identifier of the feature."
     },
     {
       "name": "Shape__Area",
-      "type": "double"
+      "type": "double",
+      "description": "Area the publisher computed in Web Mercator (EPSG:3857) square metres, which overstates ground area by about 1.7x at Philadelphia's latitude. Reproject geometry to EPSG:2272 for true area."
     },
     {
       "name": "Shape__Length",
-      "type": "double"
+      "type": "double",
+      "description": "Perimeter the publisher computed in Web Mercator (EPSG:3857) metres, which overstates ground length by about 1.3x at Philadelphia's latitude."
     },
     {
       "name": "bbox",
-      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>"
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax) in CRS84, the GeoParquet 1.1 covering column. Filter on it to skip row groups."
     },
     {
       "name": "geometry",
-      "type": "binary"
+      "type": "binary",
+      "description": "Feature geometry as WKB in CRS84 (OGC:CRS84, longitude then latitude), reprojected from the service's EPSG:3857."
     }
   ],
   "updated": "2026-12-12T00:08:51Z",
@@ -203,56 +214,65 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16313737,
-      "file:checksum": "1220828517ea460010d89e1f51b9faac0bdefab4822b292ac9980d29bf15f6f92f15"
+      "file:checksum": "1220828517ea460010d89e1f51b9faac0bdefab4822b292ac9980d29bf15f6f92f15",
+      "title": "Zoning Base Districts (GeoParquet)",
+      "description": "The current version, as GeoParquet in CRS84. Its URL never changes; `version` names the extract it holds."
     },
     "zoning_basedistricts-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/zoning_basedistricts.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "zoning_basedistricts (vector tiles)",
+      "title": "Zoning Base Districts (PMTiles)",
       "file:size": 8206782,
       "file:checksum": "1220951ccf9e349b01f4dc98d7002c87e2d84b7a67ea0ff9c6b984c9741b94466a5d",
       "roles": [
         "visual"
-      ]
+      ],
+      "description": "Vector tiles of the current version for map rendering, layer `zoning_basedistricts`."
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Categorical Style",
-      "file:size": 2081,
-      "file:checksum": "1220b8470efaecd96a9f0c3364cc232964aa8ad6abbbc6120c2a97318bc89d9ba414",
+      "title": "Zoning district",
+      "file:size": 2277,
+      "file:checksum": "122074e78974333461b398e9e21e7df4277fda5dadbde4f642d788a476b6693ee2c9",
       "roles": [
         "style",
         "default"
-      ]
+      ],
+      "description": "Each base district code coloured by family: yellows and oranges for residential, reds for commercial, purples for industrial, greens for special purpose."
     },
     "thumbnail": {
       "href": "./zoning_basedistricts.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 323649,
-      "file:checksum": "122022cfe048de04cdb550019b28ce4f17a6134b619c9bc9b562c4f41067ab0d01e2",
+      "file:size": 365944,
+      "file:checksum": "12206daece5df3fa541e37c33afb81e904ece1a4c12416f4f4017b3998b312a47cc2",
       "roles": [
         "thumbnail"
-      ]
+      ],
+      "title": "Zoning Base Districts thumbnail",
+      "description": "Preview rendered from the default style over a keyless basemap."
     },
     "documentation": {
       "href": "./README.md",
       "type": "text/markdown",
-      "file:size": 3519,
-      "file:checksum": "12202f928558f4297d57facc480d3b8e6a5ff0ca0349416b6fdac8bd1d3d2a526ec1",
+      "file:size": 4808,
+      "file:checksum": "122070f96d866d7b750e14367940109e78390757d37945058c8927bd5e83e1b87821",
       "roles": [
         "documentation"
-      ]
+      ],
+      "title": "Zoning Base Districts README",
+      "description": "Human-readable description, schema, quick start, and known issues."
     },
     "styles/zoning-family": {
       "href": "./styles/zoning-family.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Zoning family",
-      "file:size": 833,
-      "file:checksum": "12205920820fdecc23f03094ad6eb8233393e82f6d6d1b76f3bc94ebbb6d60b23e43",
+      "file:size": 912,
+      "file:checksum": "1220cb3c8adabc38aa4d2a10a25e5fb47656ade928f7424f1d9374a70b88bd1b6914",
       "roles": [
         "style"
-      ]
+      ],
+      "description": "The four general zoning groups only."
     },
     "version-2026-08-26": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-08-26.parquet",
@@ -267,7 +287,8 @@
       "table:row_count": 29205,
       "phl:content_hash": "269130379686740813960542:29205",
       "file:size": 16230250,
-      "file:checksum": "1220795792ff598cd8a24a15e8b5b4994b124d137191d62e8f90f8e7d4b6b43663c7"
+      "file:checksum": "1220795792ff598cd8a24a15e8b5b4994b124d137191d62e8f90f8e7d4b6b43663c7",
+      "description": "The version extracted on 2026-08-26, archived unchanged when a later extract replaced it."
     },
     "version-2026-10-06": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-10-06.parquet",
@@ -284,7 +305,8 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16230441,
-      "file:checksum": "1220ff2f0a2ba7ece081ce0e751948fdc45be20a4a4dfff654b13fe9eb3aa2787bd2"
+      "file:checksum": "1220ff2f0a2ba7ece081ce0e751948fdc45be20a4a4dfff654b13fe9eb3aa2787bd2",
+      "description": "The version extracted on 2026-10-06, archived unchanged when a later extract replaced it."
     },
     "version-2026-11-06": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-11-06.parquet",
@@ -301,7 +323,8 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16231189,
-      "file:checksum": "122001be521488875c4744881c6ca235f84f247f7b40a5a77fd0643a37e30c266ba8"
+      "file:checksum": "122001be521488875c4744881c6ca235f84f247f7b40a5a77fd0643a37e30c266ba8",
+      "description": "The version extracted on 2026-11-06, archived unchanged when a later extract replaced it."
     },
     "version-2026-11-13": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-11-13.parquet",
@@ -318,7 +341,8 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16231198,
-      "file:checksum": "122040d3a53a5c36c58489fb797cc036678c67af56bf3ff1e37167f782d793151630"
+      "file:checksum": "122040d3a53a5c36c58489fb797cc036678c67af56bf3ff1e37167f782d793151630",
+      "description": "The version extracted on 2026-11-13, archived unchanged when a later extract replaced it."
     },
     "version-2026-11-20": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-11-20.parquet",
@@ -335,7 +359,8 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16311045,
-      "file:checksum": "122012b355d961b40bbe1a624e72be04267cd79b27985f2980dae03e5783f7b9eee8"
+      "file:checksum": "122012b355d961b40bbe1a624e72be04267cd79b27985f2980dae03e5783f7b9eee8",
+      "description": "The version extracted on 2026-11-20, archived unchanged when a later extract replaced it."
     },
     "version-2026-12-04": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/zoning_basedistricts/versions/2026-12-04.parquet",
@@ -352,7 +377,8 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 16313685,
-      "file:checksum": "1220a91856ac7e9690fb8bcb120e11f930db08ee2e6614835d296659e47572622434"
+      "file:checksum": "1220a91856ac7e9690fb8bcb120e11f930db08ee2e6614835d296659e47572622434",
+      "description": "The version extracted on 2026-12-04, archived unchanged when a later extract replaced it."
     }
   },
   "version": "2026-12-12",

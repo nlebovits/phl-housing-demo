@@ -44,10 +44,10 @@ Major classes, which the first example query below counts:
 | 8 | Water |
 | 9 | Vacant |
 
-Sub-classes seen in the data: 11 Residential Low Density, 12 Residential Medium Density, 13 Residential High Density, 21 Commercial Consumer, 22 Commercial Business/Professional, 23 Commercial Mixed Residential, 31 Industrial, 41 Civic/Institution, 51 Transportation, 52 Greened ROW, 61 Culture/Amusement, 62 Active Recreation, 71 Park/Open Space, 72 Cemetery, 81 Water, 91 Vacant, 92 Other/Unknown.
+The publisher defines every code in the [Land_Use layer description](https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Land_Use/FeatureServer/0), section "Land Use Codes and Descriptions", which also lists the 3-digit sub-classes. The 2-digit classes: 11 Residential Low Density, 12 Residential Medium Density, 13 Residential High Density, 21 Commercial Consumer, 22 Commercial Business/Professional, 23 Commercial Mixed Residential, 31 Industrial, 41 Civic/Institution, 51 Transportation, 52 Greened ROW, 61 Culture/Amusement, 62 Active Recreation, 71 Park/Open Space, 72 Cemetery, 81 Water, 91 Vacant, 92 Other/Unknown.
 
 - `year` — survey year. A new survey adds a new year; list the years present with `SELECT DISTINCT year`.
-- `vacbldg` — `V` on a handful of rows, null on the rest. Effectively unpopulated, so use the [vacancy collections](../vacant_indicators_bldg) instead.
+- `vacbldg` — the publisher defines it as `V` for a vacant structure and `P` for a partially vacant one. Few rows carry either, so use the [vacancy collections](../vacant_indicators_bldg) for building vacancy.
 
 ## Data quality & usage notes
 

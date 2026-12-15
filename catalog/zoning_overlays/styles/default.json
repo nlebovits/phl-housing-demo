@@ -34,5 +34,8 @@
         "fill-outline-color": "#1d3557"
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Overlays coloured by their three types, drawn translucent because they overlap."
+  }
 }

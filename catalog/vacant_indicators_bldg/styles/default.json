@@ -34,5 +34,8 @@
         "fill-outline-color": "#7f2704"
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Parcels shaded by build_rank, from 0.5 (three of six indicators) to 1.0 (all six)."
+  }
 }

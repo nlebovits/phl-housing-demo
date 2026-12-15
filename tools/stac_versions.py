@@ -175,8 +175,8 @@ def add_version(
     times = [a.get("phl:source_updated") or a["created"] for key, a in assets.items()
              if key.startswith(ARCHIVE_PREFIX) or key == collection]
     doc["extent"]["temporal"]["interval"] = [[min(times), max(times)]]
-    doc["links"] = [l for l in doc["links"]
-                    if l["rel"] not in ("item", "latest-version")]
+    doc["links"] = [link for link in doc["links"]
+                    if link["rel"] not in ("item", "latest-version")]
     write_json(path, doc)
 
 

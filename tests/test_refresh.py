@@ -179,7 +179,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check(coll["extent"]["temporal"]["interval"]
           == [["2026-10-01T01:00:00Z", "2026-10-08T01:00:00Z"]],
           "the temporal extent spans the versions")
-    check(not any(l["rel"] == "item" for l in coll["links"]),
+    check(not any(link["rel"] == "item" for link in coll["links"]),
           "no per-version item links remain")
     check(stac.next_version(catalog, "c", "2026-10-08") == "2026-10-08-2",
           "a repeated day gets a suffix, never a reused version")
