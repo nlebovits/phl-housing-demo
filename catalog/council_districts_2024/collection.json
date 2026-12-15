@@ -200,8 +200,8 @@
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/council_districts_2024.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "City Council Districts (2024) (PMTiles)",
-      "file:size": 31703,
-      "file:checksum": "1220fb35b0f33111d0ab7dd72a6fee1c800a47fbbbac23ca9d4c9f5e0e40626e2099",
+      "file:size": 65635,
+      "file:checksum": "12209cc935b339a21402bbdd6467fd185cda42dbe6b2099636432958fcacea3889ef",
       "roles": [
         "visual"
       ],

@@ -212,8 +212,8 @@
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/affordable_housing/affordable_housing.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Affordable Housing Production (PMTiles)",
-      "file:size": 46363,
-      "file:checksum": "12201406fcac48ca6c2db8e73491e3f76e88ae993eda07f2ba17b24d93b8030a685d",
+      "file:size": 72408,
+      "file:checksum": "12207352d66c9bcd758349ab6a0444eee6e80b2f07e7c79170d6f4b56a7b72c6433f",
       "roles": [
         "visual"
       ],
