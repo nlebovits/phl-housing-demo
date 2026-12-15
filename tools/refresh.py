@@ -46,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import arcgis  # noqa: E402
+import apply_metadata  # noqa: E402
 import check_styles  # noqa: E402
 import check_sync  # noqa: E402
 import extract as extractor  # noqa: E402
@@ -101,12 +102,17 @@ def download(url: str, out: Path) -> None:
         shutil.copyfileobj(response, fh)
 
 
-def make_pmtiles(parquet: Path, out: Path, layer: str) -> None:
+def make_pmtiles(parquet: Path, out: Path, layer: str,
+                 max_zoom: int | None = None) -> None:
     """Build PMTiles the way ``portolan add --pmtiles`` built the originals.
 
     tippecanoe writes a progress line per tile to the inherited stderr, tens
     of kilobytes for one small layer. The output goes to a file and is shown
     only when the build fails.
+
+    ``max_zoom`` comes from ``sources.json``. Left unset, tippecanoe picks the
+    zoom from feature density, which stops a sparse layer such as the
+    affordable housing points at z8, below the z13 the styles request.
     """
     import os
 
@@ -119,7 +125,8 @@ def make_pmtiles(parquet: Path, out: Path, layer: str) -> None:
         os.dup2(log.fileno(), 2)
         os.dup2(log.fileno(), 1)
         try:
-            create_pmtiles(str(parquet), str(out), layer=layer, force=True)
+            create_pmtiles(str(parquet), str(out), layer=layer,
+                           max_zoom=max_zoom, force=True)
         except Exception as exc:
             log.seek(0)
             tail = log.read().decode(errors="replace")[-3000:]
@@ -208,7 +215,7 @@ def refresh_one(ctx: Context, collection: str, probe: arcgis.SourceState,
     pmtiles = None
     if entry["kind"] == "layer":
         pmtiles = ctx.data / collection / f"{collection}.pmtiles"
-        make_pmtiles(current, pmtiles, collection)
+        make_pmtiles(current, pmtiles, collection, entry.get("max_zoom"))
 
     stac.add_version(
         catalog=ctx.catalog, collection=collection, version=label,
@@ -220,6 +227,9 @@ def refresh_one(ctx: Context, collection: str, probe: arcgis.SourceState,
         update_frequency=entry["update_frequency"],
         frequency_source=entry["frequency_source"],
     )
+    # add_version rewrites table:columns from the parquet schema, so the
+    # descriptions and the README schema table come back from metadata.json.
+    apply_metadata.apply_collection(collection, ctx.catalog)
     state.pop(collection, None)
     return f"version {label}: {result.rows} rows"
 
@@ -277,7 +287,14 @@ def main() -> int:
     state = load_state()
     report: dict[str, dict] = {}
     for name in names:
-        probe = arcgis.probe(sources, name)
+        try:
+            probe = arcgis.probe(sources, name)
+        except Exception:  # noqa: BLE001 - one unreachable service is one failure
+            # A 504 from one service once stopped the whole run before it
+            # wrote a report. It now fails that collection alone.
+            report[name] = {"status": "error", "detail": traceback.format_exc()}
+            print(f"FAIL {name:24} probe failed", flush=True)
+            continue
         due, why = decide(name, sources["collections"][name], probe,
                           stac.current(ctx.catalog, name), state, ctx.now)
         if args.force:

@@ -53,5 +53,8 @@
         "circle-opacity": 0.85
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Projects coloured in classes of total units delivered (breaks at 25, 60, and 120) and sized by the same count."
+  }
 }

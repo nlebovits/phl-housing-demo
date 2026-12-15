@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "Pending legislation",
+  "sources": {
+    "data": {
+      "type": "vector",
+      "url": "pmtiles://../zoning_overlays.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 13
+    }
+  },
+  "layers": [
+    {
+      "id": "zoning_overlays-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "zoning_overlays",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "pending"
+          ],
+          "Yes",
+          "#c1121f",
+          "No",
+          "#bfc7d5",
+          "#e0e0e0"
+        ],
+        "fill-opacity": [
+          "match",
+          [
+            "get",
+            "pending"
+          ],
+          "Yes",
+          0.85,
+          0.35
+        ],
+        "fill-outline-color": "#1d3557"
+      }
+    }
+  ],
+  "metadata": {
+    "description": "Overlays with pending legislation (pending = Yes) highlighted against all others."
+  }
+}

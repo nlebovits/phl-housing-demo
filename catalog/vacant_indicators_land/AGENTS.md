@@ -26,7 +26,7 @@ Coordinates are longitude and latitude in CRS84 (WGS 84). DuckDB reads
 
 ## Schema & field notes
 
-- `land_rank` — the model's confidence, from 0.5 to 1.0. It measures how many independent administrative signals agree, so a higher value means more agreement. It takes four values: 0.5, 0.667, 0.833, and 1.0. The "Distribution of confidence" query below counts parcels at each.
+- `land_rank` — the model's confidence, from 0.5 to 1.0. The layer description states that ranks are "determined by dividing the summary score of an individual property by the highest score in the data", that the highest score is six, and that only properties above 50 percent are included. It therefore takes four values: 3/6, 4/6, 5/6, and 6/6. The "Distribution of confidence" query below counts parcels at each.
 - `address` — street address. Join on this, normalized, to [dor_parcel](../dor_parcel).
 - `owner1`, `owner2` — recorded owners.
 - `bldg_desc` — description of the structure.
@@ -39,9 +39,9 @@ Rank semantics come from the city data team's [post on the OpenDataPhilly forum]
 
 ## Data quality & usage notes
 
-**The `land_rank` values are repeating decimals.** They are stored as `0.5`, `0.6666666700000001`, `0.8333333300000001`, and `1.0`. Comparing with `= 0.67` or `= 0.83` silently matches nothing. Use ranges:
+**The `land_rank` values are repeating decimals.** They are stored as `0.5`, `0.6666666666666667`, `0.8333333333333334`, and `1.0`. The buildings file stores the middle two differently, as `0.6666666700000001` and `0.8333333300000001`. Comparing with `= 0.67` or `= 0.83` silently matches nothing. Use ranges:
 
-```sql
+```text
 WHERE land_rank >= 0.8   -- not: WHERE land_rank = 0.83
 ```
 
@@ -102,4 +102,4 @@ compares two versions.
 - [vacant_indicators_bldg](../vacant_indicators_bldg) — vacant structures rather than vacant lots.
 - [dor_parcel](../dor_parcel) — join on normalized address. Most parcels match, but not all.
 - [land_use](../land_use) — class 9 is the planning department's own vacancy assessment, broader than this model's.
-- [council_districts_2024](../council_districts_2024) — vacant land concentrates in some districts, such as District 5, and is sparse in others, such as District 10. The council district query above gives the counts.
+- [council_districts_2024](../council_districts_2024) — vacant land is unevenly spread across districts. The council district query above ranks them.

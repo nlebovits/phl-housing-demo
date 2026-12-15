@@ -105,5 +105,8 @@
         "fill-opacity": 0.85
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Each base district code coloured by family: yellows and oranges for residential, reds for commercial, purples for industrial, greens for special purpose."
+  }
 }

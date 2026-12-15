@@ -31,5 +31,8 @@
         "fill-opacity": 0.9
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Condominium parcels (condoflag 1) in red, other parcels in blue, and parcels with no flag in grey."
+  }
 }

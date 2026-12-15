@@ -6,14 +6,16 @@
       "kind": "layer",
       "update_frequency": "unstated",
       "frequency_source": "https://opendataphilly.org/datasets/affordable-housing-production/",
-      "min_days": 7
+      "min_days": 7,
+      "max_zoom": 13
     },
     "council_districts_2024": {
       "service": "Council_Districts_2024",
       "kind": "layer",
       "update_frequency": "as needed",
       "frequency_source": "https://opendataphilly.org/datasets/city-council-districts/",
-      "min_days": 1
+      "min_days": 1,
+      "max_zoom": 13
     },
     "dor_parcel": {
       "service": "DOR_Parcel",

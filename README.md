@@ -94,7 +94,7 @@ git clone https://github.com/nlebovits/phl-housing-demo
 cd phl-housing-demo
 
 python3 -m venv .venv
-.venv/bin/pip install 'rashid>=0.1.5,<0.2.0' stac-check duckdb pyarrow
+.venv/bin/pip install 'rashid>=0.5.2,<0.6.0' stac-check duckdb pyarrow
 
 # make the edit, then
 .venv/bin/python3 tests/run_all.py

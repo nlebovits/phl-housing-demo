@@ -45,5 +45,8 @@
         "fill-opacity": 0.85
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Parcels coloured by the nine major land use classes (c_dig1)."
+  }
 }

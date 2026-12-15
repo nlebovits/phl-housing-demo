@@ -35,5 +35,8 @@
         "fill-opacity": 0.85
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "The four general zoning groups only."
+  }
 }

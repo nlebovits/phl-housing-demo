@@ -11,15 +11,10 @@
       "title": "Philadelphia Housing and Land Use"
     },
     {
-      "rel": "license",
-      "href": "https://opendataphilly.org/datasets/city-council-districts/",
-      "title": "License"
-    },
-    {
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Phl Housing Demo"
+      "title": "Philadelphia Housing and Land Use"
     },
     {
       "rel": "agents",
@@ -73,35 +68,43 @@
   "table:columns": [
     {
       "name": "objectid",
-      "type": "int64"
+      "type": "int64",
+      "description": "ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it."
     },
     {
       "name": "district",
-      "type": "string"
+      "type": "string",
+      "description": "Council district number as a string, \"1\" through \"10\"."
     },
     {
       "name": "shape_leng",
-      "type": "double"
+      "type": "double",
+      "description": "Perimeter carried from the publisher's earlier State Plane source, in US survey feet."
     },
     {
       "name": "district_num",
-      "type": "int16"
+      "type": "int16",
+      "description": "Council district number as an integer, for numeric sorting."
     },
     {
       "name": "Shape__Area",
-      "type": "double"
+      "type": "double",
+      "description": "Area the publisher computed in Web Mercator (EPSG:3857) square metres, which overstates ground area by about 1.7x at Philadelphia's latitude. Reproject geometry to EPSG:2272 for true area."
     },
     {
       "name": "Shape__Length",
-      "type": "double"
+      "type": "double",
+      "description": "Perimeter the publisher computed in Web Mercator (EPSG:3857) metres, which overstates ground length by about 1.3x at Philadelphia's latitude."
     },
     {
       "name": "bbox",
-      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>"
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax) in CRS84, the GeoParquet 1.1 covering column. Filter on it to skip row groups."
     },
     {
       "name": "geometry",
-      "type": "binary"
+      "type": "binary",
+      "description": "Feature geometry as WKB in CRS84 (OGC:CRS84, longitude then latitude), reprojected from the service's EPSG:3857."
     }
   ],
   "updated": "2026-12-12T22:55:39Z",
@@ -177,46 +180,54 @@
       "phl:repaired_geometries": 0,
       "phl:null_geometries": 0,
       "file:size": 115853,
-      "file:checksum": "1220e77a55053d5be8c2301eaa5db42109f3071f307eadca549800df5ed126b79d15"
+      "file:checksum": "1220e77a55053d5be8c2301eaa5db42109f3071f307eadca549800df5ed126b79d15",
+      "title": "City Council Districts (2024) (GeoParquet)",
+      "description": "The current version, as GeoParquet in CRS84. Its URL never changes; `version` names the extract it holds."
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Simple Style",
-      "file:size": 1171,
-      "file:checksum": "1220dca1346be9ad5fd6d17b64d2838142d075ab7a4eba3660dd3306a239d866fba5",
+      "title": "Council district",
+      "file:size": 1266,
+      "file:checksum": "122087b2fda2dbcfa0717ea239c68b9feaa9b8b2466d17e54cba3cad354dcb5ec3ad",
       "roles": [
         "style",
         "default"
-      ]
+      ],
+      "description": "Each of the ten council districts in its own colour."
     },
     "council_districts_2024-tiles": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/council_districts_2024.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "council_districts_2024 (vector tiles)",
-      "file:size": 31703,
-      "file:checksum": "1220fb35b0f33111d0ab7dd72a6fee1c800a47fbbbac23ca9d4c9f5e0e40626e2099",
+      "title": "City Council Districts (2024) (PMTiles)",
+      "file:size": 65635,
+      "file:checksum": "12209cc935b339a21402bbdd6467fd185cda42dbe6b2099636432958fcacea3889ef",
       "roles": [
         "visual"
-      ]
+      ],
+      "description": "Vector tiles of the current version for map rendering, layer `council_districts_2024`."
     },
     "thumbnail": {
       "href": "./council_districts_2024.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 113047,
-      "file:checksum": "12202ab0c3ca4f54a439b968a43656b29785b913d66496b8dbad3c11b91e8b44fd6d",
+      "file:size": 83435,
+      "file:checksum": "122085281fa19e9e1d07a0472b56c3e732ef3748050978a55487b18a866bc6d2bccd",
       "roles": [
         "thumbnail"
-      ]
+      ],
+      "title": "City Council Districts (2024) thumbnail",
+      "description": "Preview rendered from the default style over a keyless basemap."
     },
     "documentation": {
       "href": "./README.md",
       "type": "text/markdown",
-      "file:size": 2896,
-      "file:checksum": "122000e73c5ff6461b1aff7dbc1d02f14b44e25ca2a2cdcc8811a1bb74eb011d5805",
+      "file:size": 3717,
+      "file:checksum": "1220ce9b7896e3b97f6b399f6a57effb045ef43c0e8445c7c3596d013c0523b3ca14",
       "roles": [
         "documentation"
-      ]
+      ],
+      "title": "City Council Districts (2024) README",
+      "description": "Human-readable description, schema, quick start, and known issues."
     },
     "version-2026-08-26": {
       "href": "https://data.source.coop/nlebovits/phl-housing-demo/council_districts_2024/versions/2026-08-26.parquet",
@@ -231,7 +242,8 @@
       "table:row_count": 10,
       "phl:content_hash": "115106611492830853626:10",
       "file:size": 115853,
-      "file:checksum": "12200ce93afcff960e6a2f9e9486e9759f970325392969e6fb75f269a0953c0363b5"
+      "file:checksum": "12200ce93afcff960e6a2f9e9486e9759f970325392969e6fb75f269a0953c0363b5",
+      "description": "The version extracted on 2026-08-26, archived unchanged when a later extract replaced it."
     }
   },
   "version": "2026-12-12",

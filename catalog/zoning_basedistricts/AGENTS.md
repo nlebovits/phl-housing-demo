@@ -26,12 +26,12 @@ Coordinates are longitude and latitude in CRS84 (WGS 84). DuckDB reads
 
 - `long_code` — district code with dashes, e.g. `RSA-5`. Joins to `zoning_descriptions.new_code`.
 - `code` — the same code without dashes, e.g. `RSA5`. This is what the styles key on.
-- `zoninggroup` — four broad families: Residential/Multi-Family/Residential Mixed-Use, Commercial/Commercial Mixed-Use, Industrial/Industrial Mixed-Use, and Special Purpose. Residential polygons are the most numerous and Special Purpose the fewest.
+- `zoninggroup` — four broad families: Residential/Multi-Family/Residential Mixed-Use, Commercial/Commercial Mixed-Use, Industrial/Industrial Mixed-Use, and Special Purpose.
 - `pending`, `pendingbill`, `pendingbillurl` — legislation that would change this district.
 - `sunset_date`, `sunsetbillnum`, `sunsetbilllink` — when a district expires and the bill that set that date.
 - `citycor` — flag whose meaning the publisher does not document.
 
-Every distinct code present in the data resolves through [zoning_descriptions](../zoning_descriptions). The most common are RSA-5, CMX-2, RM-1, and CMX-1. The first example query below counts polygons per code.
+Every distinct code present in the data resolves through [zoning_descriptions](../zoning_descriptions). The first example query below counts polygons per code.
 
 ## Data quality & usage notes
 

@@ -40,12 +40,12 @@ Some rows carry `[N/A]` as their symbol, a literal string rather than a null. Fi
 
 ## Example queries
 
-Every rule applying at one point, base district and overlays together:
+Every rule applying at one point, base district and overlays together. The point is City Hall, in longitude and latitude:
 
 ```sql
 SET VARIABLE base = 'https://data.source.coop/nlebovits/phl-housing-demo';
 
-WITH pt AS (SELECT ST_Point(-8367000, 4859000) AS g)
+WITH pt AS (SELECT ST_Point(-75.1635, 39.9526) AS g)
 SELECT 'base' AS kind, z.long_code AS name
 FROM read_parquet(getvariable('base') || '/zoning_basedistricts/zoning_basedistricts.parquet') z, pt
 WHERE ST_Intersects(z.geometry, pt.g)

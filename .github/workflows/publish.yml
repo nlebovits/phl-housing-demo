@@ -46,7 +46,7 @@ jobs:
 
       - name: Install the gates and the publisher
         run: |
-          python -m pip install 'rashid>=0.1.5,<0.2.0' stac-check \
+          python -m pip install 'rashid>=0.5.2,<0.6.0' stac-check \
             duckdb pyarrow boto3
           curl -fsSL --retry 3 -o /tmp/duckdb.zip \
             https://github.com/duckdb/duckdb/releases/download/v1.5.1/duckdb_cli-linux-amd64.zip

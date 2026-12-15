@@ -14,18 +14,19 @@ widened allow-list is a false claim about what this catalog conforms to.
 
 ## The rashid version floor
 
-The gate needs rashid `>=0.1.5,<0.2.0`. It reads `rashid --version` and fails
+The gate needs rashid `>=0.5.2,<0.6.0`. It reads `rashid --version` and fails
 outside that range. It also fails when rashid is absent, and prints the install
 command. A skip would report a green run for a catalog that no validator read.
 
-The floor is 0.1.5 because rules PTL-LNK-007, PTL-LNK-008, PTL-LNK-009 and
-PTL-AST-006 do not exist below it. The gate asserts all four. An older rashid
-reports a pass for a catalog that it never checked against them. The same range
-is in `portolan-cli/pyproject.toml` and in the CI install step.
+The floor is 0.5.2 because the root catalog declares the Portolan v0.3.0
+profile, and 0.5 is the first rashid series that bundles it. The earlier range,
+`>=0.1.5,<0.2.0`, kept CI green while 18 `file:checksum` and `file:size`
+errors on README assets were live in the bucket. The gate also runs
+`--data-scope local`, which checks the bytes of every asset inside the tree
+and leaves the bucket data unread.
 
-The upper bound stops an unreviewed 0.2 rule set from changing what this gate
-means. Raise both bounds together when you move to 0.2, and read the new rules
-first.
+The upper bound stops an unreviewed 0.6 rule set from changing what this gate
+means. Raise both bounds together, and read the new rules first.
 
 This file also records workarounds for the other validator CI runs. Those are
 not conformance debts, because the catalog is correct and the validator is not.

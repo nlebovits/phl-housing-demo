@@ -38,14 +38,14 @@ ACCEPTED: set[str] = set()
 config = load_config()
 target = ROOT / config["publish_dir"]
 
-# The floor comes from portolan-cli/pyproject.toml:54. Rules PTL-LNK-007,
-# PTL-LNK-008, PTL-LNK-009 and PTL-AST-006 do not exist below rashid 0.1.5.
-# This gate asserts all four. A rashid below the floor reports a pass for a
-# catalog that it never checked against those four rules. The upper bound stops
-# an unreviewed 0.2 rule set from changing what this gate means.
-MIN_VERSION = (0, 1, 5)
-MAX_VERSION = (0, 2, 0)
-SPEC = "rashid>=0.1.5,<0.2.0"
+# The catalog declares Portolan v0.3.0 at the root. rashid 0.5 is the first
+# series that bundles the v0.3.0 profile and the byte checks this gate runs on
+# local assets. A 0.1.x rashid passed this catalog while 18 checksum errors
+# were live, so the floor is not optional. The upper bound stops an unreviewed
+# 0.6 rule set from changing what this gate means.
+MIN_VERSION = (0, 5, 2)
+MAX_VERSION = (0, 6, 0)
+SPEC = "rashid>=0.5.2,<0.6.0"
 INSTALL = f"python -m pip install '{SPEC}'"
 
 
@@ -85,7 +85,9 @@ if not MIN_VERSION <= version < MAX_VERSION:
     fail(f"rashid {shown} is outside the required range {SPEC}")
 
 result = subprocess.run(
-    ["rashid", "check", str(target), "--no-data", "--json"],
+    # --data-scope local verifies the bytes of every asset inside the tree
+    # (READMEs, styles, thumbnails) and leaves the bucket data unread.
+    ["rashid", "check", str(target), "--data-scope", "local", "--json"],
     capture_output=True,
     text=True,
 )

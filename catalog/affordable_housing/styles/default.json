@@ -58,5 +58,8 @@
         "circle-opacity": 0.9
       }
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Projects coloured by project type, including the semicolon-joined combinations; projects with no type in grey."
+  }
 }

@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "zoning_descriptions",
   "stac_version": "1.1.0",
-  "description": "Zoning Descriptions",
+  "description": "A lookup table that gives the written name of every Philadelphia zoning base district code, such as RSA-5 or CMX-2.5, under the zoning code effective 22 August 2012. It has no geometry. Join it to zoning_basedistricts on long_code = new_code to label a zoning map.",
   "links": [
     {
       "rel": "root",
@@ -24,7 +24,8 @@
     {
       "rel": "parent",
       "href": "../catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "Philadelphia Housing and Land Use"
     },
     {
       "rel": "agents",
@@ -49,15 +50,18 @@
   "table:columns": [
     {
       "name": "objectid",
-      "type": "int32"
+      "type": "int32",
+      "description": "ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it."
     },
     {
       "name": "new_code",
-      "type": "string"
+      "type": "string",
+      "description": "Zoning code with dashes, such as CMX-2.5. Joins to zoning_basedistricts.long_code."
     },
     {
       "name": "code_description",
-      "type": "string"
+      "type": "string",
+      "description": "Written name of the zoning code."
     }
   ],
   "table:row_count": 39,
@@ -120,7 +124,9 @@
       "created": "2026-08-26T11:27:09Z",
       "phl:source_updated": null,
       "table:row_count": 39,
-      "phl:content_hash": "344055168904233294621:39"
+      "phl:content_hash": "344055168904233294621:39",
+      "title": "Zoning Descriptions (GeoParquet)",
+      "description": "The current version, as Parquet with no geometry. Its URL never changes; `version` names the extract it holds."
     }
   },
   "version": "2026-08-26",

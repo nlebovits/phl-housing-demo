@@ -90,7 +90,9 @@ cited where they are used: the building FCODE key from the
 [PASDA metadata record](https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaBuildings2017.xml),
 the vacancy rank semantics from the city data team's
 [forum post](https://groups.google.com/g/opendataphilly/c/anMKnNH3pqc), and
-the land use labels derived from the data with a recorded query.
+the land use code list from the Land_Use layer description. Column descriptions
+live in `tools/metadata.json`; `tools/apply_metadata.py` writes them into
+each `collection.json` and README schema table after every refresh.
 
 ## Styles are verified against the data
 
@@ -123,7 +125,7 @@ fires, why it is accepted, and the issue tracking its removal.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install 'rashid>=0.1.5,<0.2.0' stac-check duckdb pyarrow
+.venv/bin/pip install 'rashid>=0.5.2,<0.6.0' stac-check duckdb pyarrow
 .venv/bin/python3 tests/run_all.py
 ```
 

@@ -26,7 +26,7 @@ Coordinates are longitude and latitude in CRS84 (WGS 84). DuckDB reads
 
 ## Schema & field notes
 
-- `build_rank` — the model's confidence, from 0.5 to 1.0. It measures how many independent administrative signals agree, so a higher value means more agreement. It takes four values: 0.5, 0.667, 0.833, and 1.0. The "Distribution of confidence" query below counts parcels at each.
+- `build_rank` — the model's confidence, from 0.5 to 1.0. The layer description states that ranks are "determined by dividing the summary score of an individual property by the highest score in the data", that the highest score is six, and that only properties above 50 percent are included. It therefore takes four values: 3/6, 4/6, 5/6, and 6/6. The "Distribution of confidence" query below counts parcels at each.
 - `address` — street address. Join on this, normalized, to [dor_parcel](../dor_parcel).
 - `owner1`, `owner2` — recorded owners.
 - `bldg_desc` — description of the structure.
@@ -35,13 +35,13 @@ Coordinates are longitude and latitude in CRS84 (WGS 84). DuckDB reads
 - `councildistrict`, `zoningbasedistrict`, `zipcode` — carried through by the publisher, so aggregating by district needs no spatial join.
 - `date_update` — when the model last scored this parcel.
 
-Rank semantics come from the city data team's [post on the OpenDataPhilly forum](https://groups.google.com/g/opendataphilly/c/anMKnNH3pqc), which states that a BUILD_RANK of 0.50 or higher marks a property as likely vacant, and that "the greater the percentage value of either indicator, the more likely the property is vacant".
+Both vacancy layers come from one model. [vacant_indicators_land](../vacant_indicators_land/AGENTS.md) carries the full account of how the model scores parcels and the sources for it; everything there applies to `build_rank` as well.
 
 ## Data quality & usage notes
 
 **The `build_rank` values are repeating decimals.** They are stored as `0.5`, `0.6666666700000001`, `0.8333333300000001`, and `1.0`. Comparing with `= 0.67` or `= 0.83` silently matches nothing. Use ranges:
 
-```sql
+```text
 WHERE build_rank >= 0.8   -- not: WHERE build_rank = 0.83
 ```
 

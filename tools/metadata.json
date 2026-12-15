@@ -1,0 +1,242 @@
+{
+  "_about": "Metadata that `portolan extract` and tools/stac_versions.py cannot derive from the data. tools/apply_metadata.py writes it into each collection.json and README schema table after every refresh. Each description quotes or paraphrases the ArcGIS field alias, the ArcGIS layer description (which the city copies from metadata.phila.gov), the PASDA record, or the city data team's forum post, as named in sources. A column with no published meaning says so.",
+  "common_columns": {
+    "objectid": "ArcGIS row identifier assigned by the source service. Not stable across extracts; do not join on it.",
+    "Shape__Area": "Area the publisher computed in Web Mercator (EPSG:3857) square metres, which overstates ground area by about 1.7x at Philadelphia's latitude. Reproject geometry to EPSG:2272 for true area.",
+    "Shape__Length": "Perimeter the publisher computed in Web Mercator (EPSG:3857) metres, which overstates ground length by about 1.3x at Philadelphia's latitude.",
+    "bbox": "Per-row bounding box (xmin, ymin, xmax, ymax) in CRS84, the GeoParquet 1.1 covering column. Filter on it to skip row groups.",
+    "geometry": "Feature geometry as WKB in CRS84 (OGC:CRS84, longitude then latitude), reprojected from the service's EPSG:3857."
+  },
+  "collections": {
+    "affordable_housing": {
+      "sources": [
+        "https://opendataphilly.org/datasets/affordable-housing-production/"
+      ],
+      "columns": {
+        "fiscal_year_complete": "City fiscal year in which the project was completed.",
+        "project_name": "Name of the housing project.",
+        "developer_name": "Developer that DHCD funded to build or rehabilitate the project.",
+        "address": "Street address of the project.",
+        "project_type": "Rental, Special Needs, Homeownership, or Mixed Use, or several of these joined by semicolons. Also holds the literal strings 'null' and 'NULL'.",
+        "total_units": "Housing units the project delivered.",
+        "accessible_units": "Units within total_units built as accessible for people with mobility impairments.",
+        "sensory_units": "Units within total_units adapted for people with hearing or vision impairments.",
+        "visitable_units": "Units within total_units built to visitability standards.",
+        "development_type": "New Construction, Rehab (unoccupied or vacant), or Preservation (occupied), sometimes several joined by semicolons.",
+        "status": "Project status as the publisher records it, such as Complete."
+      },
+      "styles": {
+        "styles/default": "Projects coloured by project type, including the semicolon-joined combinations; projects with no type in grey.",
+        "styles/units-delivered": "Projects coloured in classes of total units delivered (breaks at 25, 60, and 120) and sized by the same count."
+      }
+    },
+    "council_districts_2024": {
+      "sources": [
+        "https://opendataphilly.org/datasets/city-council-districts/"
+      ],
+      "columns": {
+        "district": "Council district number as a string, \"1\" through \"10\".",
+        "shape_leng": "Perimeter carried from the publisher's earlier State Plane source, in US survey feet.",
+        "district_num": "Council district number as an integer, for numeric sorting."
+      },
+      "styles": {
+        "styles/default": "Each of the ten council districts in its own colour."
+      }
+    },
+    "dor_parcel": {
+      "sources": [
+        "https://opendataphilly.org/datasets/department-of-records-property-parcels/",
+        "ArcGIS field aliases of DOR_Parcel/FeatureServer/0"
+      ],
+      "columns": {
+        "recsub": "Registry Sub Map (ArcGIS alias \"Sub Map\"), one component of basereg.",
+        "basereg": "Base Registry Number, the Department of Records' parcel identifier, such as 037S100005.",
+        "mapreg": "Map Registry Number.",
+        "parcel": "Parcel Number within the registry map, one component of basereg.",
+        "recmap": "Registry Map number, one component of basereg.",
+        "stcod": "Street Code, the city's numeric code for the street name.",
+        "house": "House number.",
+        "suf": "House number suffix (ArcGIS alias \"Suffix\").",
+        "unit": "Unit number. No further definition is published.",
+        "stex": "Street Extension: the upper house number of a range, the 29 of 27-29.",
+        "stdir": "Street Direction, such as N or S.",
+        "stnam": "Street Name.",
+        "stdessuf": "Street Designation Suffix.",
+        "elev_flag": "Elevation flag (ArcGIS alias \"Elev\"); 1 marks a stacked parcel that occupies a vertical range bounded by topelev and botelev.",
+        "topelev": "Top elevation of a stacked parcel. No unit is published.",
+        "botelev": "Bottom elevation of a stacked parcel. No unit is published.",
+        "condoflag": "1 for a condominium parcel, 0 otherwise; null on some rows.",
+        "matchflag": "No published definition; the ArcGIS alias repeats the column name.",
+        "inactdate": "Date the parcel record was inactivated.",
+        "orig_date": "Date the parcel record was created.",
+        "status": "Integer status code with values 1, 2, 3, 4, 5, and 9. The publisher has released no meaning for the codes.",
+        "geoid": "Geographic Unique ID (ArcGIS alias). Null on every row of the current extract.",
+        "stdes": "Street Designation, such as ST or AVE.",
+        "addr_source": "Source of the standardized address.",
+        "addr_std": "Standardized single-string address. Join vacancy collections on upper(trim(addr_std)).",
+        "comments": "Free-text comments from the Department of Records.",
+        "pin": "Parcel Identification Number, an integer. Does not join to opa_id in the vacancy collections.",
+        "frac": "Fractional house number. No further definition is published.",
+        "unit_type": "Unit type. No further definition is published.",
+        "stex_frac": "Fractional part of the street extension. No further definition is published.",
+        "stex_suf": "Suffix of the street extension. No further definition is published.",
+        "separated_rights": "No published definition; the ArcGIS alias repeats the column name.",
+        "muniment_type": "No published definition; the ArcGIS alias repeats the column name.",
+        "muniment_id": "No published definition; the ArcGIS alias repeats the column name.",
+        "dor_review": "No published definition; the ArcGIS alias repeats the column name.",
+        "opa_review": "No published definition; the ArcGIS alias repeats the column name.",
+        "pwd_review": "No published definition; the ArcGIS alias repeats the column name."
+      },
+      "styles": {
+        "styles/default": "Parcels shaded in six classes of Shape__Area (Web Mercator square metres), from small rowhouse lots to large tracts.",
+        "styles/condominium": "Condominium parcels (condoflag 1) in red, other parcels in blue, and parcels with no flag in grey."
+      }
+    },
+    "land_use": {
+      "sources": [
+        "Land_Use/FeatureServer/0 layer description (copied from metadata.phila.gov), section \"Key Attribute Fields\""
+      ],
+      "columns": {
+        "c_dig1": "1-digit land use major class, 1 Residential through 9 Vacant (publisher field Digit1Short).",
+        "c_dig1desc": "1-digit land use text description (publisher field D1ShDesc). Most rows hold only the bare digit.",
+        "c_dig2": "2-digit land use class, one of seventeen, such as 12 Residential Medium Density (publisher field Digit2Short).",
+        "c_dig2desc": "2-digit land use text description (publisher field D2ShDesc). Most rows hold only the bare code.",
+        "c_dig3": "3-digit land use sub-class, such as 121 Residential Rowhouse (publisher field Digit3Short). The publisher is still adding it as planning districts are studied.",
+        "c_dig3desc": "3-digit land use text description (publisher field D3ShDesc).",
+        "year": "Year to which the land use codes are current.",
+        "vacbldg": "V where the structure is vacant and P where it is partially vacant, per the publisher; null otherwise.",
+        "address": "Street address, where applicable.",
+        "pin": "Parcel Identification Number, where applicable.",
+        "type": "Whether the record describes a parcel or an area outside parcel lines, such as a park, surface water, or right-of-way."
+      },
+      "styles": {
+        "styles/default": "Parcels coloured by the nine major land use classes (c_dig1).",
+        "styles/residential-density": "Residential parcels by low, medium, and high density (c_dig2 11, 12, 13); every other parcel in grey.",
+        "styles/vacant-parcels": "Vacant (c_dig2 91) and other/unknown (92) parcels highlighted against all others."
+      }
+    },
+    "li_building_footprints": {
+      "sources": [
+        "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaBuildings2017.xml",
+        "LI_BUILDING_FOOTPRINTS/FeatureServer/0 layer description: \"All measurements are in feet.\""
+      ],
+      "columns": {
+        "bin": "Building Identification Number, unique across rows.",
+        "fcode": "Feature code: 1810 = Building, 1830 = Tank, per the PASDA record. A small share of rows hold 0, which the key does not define.",
+        "address": "Street address of the building.",
+        "building_name": "Name of the building, populated only for named buildings.",
+        "base_elevation": "Ground elevation at the footprint, in feet.",
+        "approx_hgt": "Approximate height in feet above the base elevation.",
+        "max_hgt": "Maximum elevation of non-ground points within the footprint minus the base elevation, in feet.",
+        "parcel_id_num": "Parcel identifier from the department named in parcel_id_source. Rarely matches dor_parcel.basereg.",
+        "parcel_id_source": "Department that supplied parcel_id_num: PWD (Water Department) or DOR (Department of Records).",
+        "dor_alternate_addr": "Alternate address form from the Department of Records.",
+        "square_ft": "Footprint area in square feet, computed by the publisher."
+      },
+      "styles": {
+        "styles/default": "Buildings shaded by approximate height, with breaks at 20, 35, and 60 ft.",
+        "styles/structure-type": "Buildings (fcode 1810), tanks (1830), and undefined code 0 in separate colours."
+      }
+    },
+    "vacant_indicators_bldg": {
+      "sources": [
+        "Vacant_Indicators_Bldg/FeatureServer/0 layer description",
+        "https://groups.google.com/g/opendataphilly/c/anMKnNH3pqc"
+      ],
+      "columns": {
+        "address": "Street address. Join to dor_parcel on upper(trim(address)) = upper(trim(addr_std)).",
+        "owner1": "First recorded owner.",
+        "owner2": "Second recorded owner.",
+        "bldg_desc": "Description of the structure on the parcel.",
+        "opa_id": "Office of Property Assessment account number. Does not join to dor_parcel.pin.",
+        "lniaddresskey": "Licenses and Inspections address key (ArcGIS alias \"L+I Address Key\").",
+        "councildistrict": "City Council District (ArcGIS alias), as a string.",
+        "zoningbasedistrict": "Zoning Base District code (ArcGIS alias).",
+        "zipcode": "Zip Code (ArcGIS alias).",
+        "build_rank": "Buildings: Vacancy Rank (ArcGIS alias). The parcel's composite vacancy-indicator score divided by the highest possible score of six, so it takes 0.5, 0.667, 0.833, or 1.0; only parcels at 0.5 or above are published.",
+        "date_update": "When the model last scored this parcel."
+      },
+      "styles": {
+        "styles/default": "Parcels shaded by build_rank, from 0.5 (three of six indicators) to 1.0 (all six).",
+        "styles/highest-confidence": "Only parcels where all six indicators agree (build_rank 1.0) in dark red; every other parcel in grey."
+      }
+    },
+    "vacant_indicators_land": {
+      "sources": [
+        "Vacant_Indicators_Land/FeatureServer/0 layer description",
+        "https://groups.google.com/g/opendataphilly/c/anMKnNH3pqc"
+      ],
+      "columns": {
+        "address": "Street address. Join to dor_parcel on upper(trim(address)) = upper(trim(addr_std)).",
+        "owner1": "First recorded owner.",
+        "owner2": "Second recorded owner.",
+        "bldg_desc": "Description of any structure on the parcel.",
+        "opa_id": "Office of Property Assessment account number. Does not join to dor_parcel.pin.",
+        "lniaddresskey": "Licenses and Inspections address key.",
+        "councildistrict": "City Council District, as a string.",
+        "zoningbasedistrict": "Zoning Base District code.",
+        "zipcode": "Zip Code.",
+        "land_rank": "The parcel's composite vacant-land indicator score divided by the highest possible score of six, so it takes 0.5, 0.667, 0.833, or 1.0; only parcels at 0.5 or above are published.",
+        "date_update": "When the model last scored this parcel."
+      },
+      "styles": {
+        "styles/default": "Parcels shaded by land_rank, from 0.5 (three of six indicators) to 1.0 (all six).",
+        "styles/highest-confidence": "Only parcels where all six indicators agree (land_rank 1.0) in dark red; every other parcel in grey."
+      }
+    },
+    "zoning_basedistricts": {
+      "sources": [
+        "ArcGIS field aliases of Zoning_BaseDistricts/FeatureServer/0"
+      ],
+      "columns": {
+        "code": "Zoning code without dashes (ArcGIS alias \"Code No Dash\"), such as RSA5. The styles key on it.",
+        "citycor": "No published definition; the ArcGIS alias repeats the column name.",
+        "long_code": "Zoning code with dashes (ArcGIS alias \"Code With Dash\"), such as RSA-5. Joins to zoning_descriptions.new_code.",
+        "zoninggroup": "General Zoning Group (ArcGIS alias): one of four families of base districts.",
+        "pending": "Whether legislation is pending that would change this district.",
+        "pendingbill": "Number of the pending bill (ArcGIS alias \"Pending Bill\").",
+        "pendingbillurl": "Link to the pending bill's legislative record (ArcGIS alias \"Pending Bill URL\").",
+        "sunset_date": "Date on which the district expires, where one is set.",
+        "sunsetbillnum": "Number of the bill that set the sunset date.",
+        "sunsetbilllink": "Link to the sunset bill (ArcGIS alias \"Sunset Bill Link\").",
+        "globalid": "ArcGIS global identifier of the feature."
+      },
+      "styles": {
+        "styles/default": "Each base district code coloured by family: yellows and oranges for residential, reds for commercial, purples for industrial, greens for special purpose.",
+        "styles/zoning-family": "The four general zoning groups only."
+      }
+    },
+    "zoning_descriptions": {
+      "sources": [
+        "https://opendataphilly.org/datasets/zoning-descriptions/"
+      ],
+      "columns": {
+        "new_code": "Zoning code with dashes, such as CMX-2.5. Joins to zoning_basedistricts.long_code.",
+        "code_description": "Written name of the zoning code."
+      },
+      "description": "A lookup table that gives the written name of every Philadelphia zoning base district code, such as RSA-5 or CMX-2.5, under the zoning code effective 22 August 2012. It has no geometry. Join it to zoning_basedistricts on long_code = new_code to label a zoning map."
+    },
+    "zoning_overlays": {
+      "sources": [
+        "ArcGIS field aliases of Zoning_Overlays/FeatureServer/0"
+      ],
+      "columns": {
+        "overlay_name": "Full name of the overlay.",
+        "overlay_symbol": "Short symbol of the overlay, such as /CTR or /NCA. Some rows hold the literal string [N/A].",
+        "type": "Overlay District, Supplemental Control, or Wissahickon Watershed Impervious Coverage Restriction.",
+        "code_section": "Section of the zoning code that created the overlay.",
+        "code_section_link": "Link to that section of the code (ArcGIS alias \"Code Link\").",
+        "sunset_date": "Date on which the overlay expires, where one is set.",
+        "pending": "Whether legislation is pending that would change this overlay.",
+        "pendingbill": "Number of the pending bill (ArcGIS alias \"Pending Bill\").",
+        "pendingbillurl": "Link to the pending bill (ArcGIS alias \"Pending Bill URL\").",
+        "sunsetbillnum": "Number of the bill that set the sunset date (ArcGIS alias \"Sunset Bill Number\").",
+        "sunsetbilllink": "Link to the sunset bill (ArcGIS alias \"Sunset Bill Link\")."
+      },
+      "styles": {
+        "styles/default": "Overlays coloured by their three types, drawn translucent because they overlap.",
+        "styles/pending-legislation": "Overlays with pending legislation (pending = Yes) highlighted against all others."
+      }
+    }
+  }
+}
